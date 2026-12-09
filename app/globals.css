@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-night: #05070f;
+  --color-night-soft: #0c1022;
+  --color-neon: #ff5a7a;
+  --color-amber: #ffb347;
+  --color-cream: #fff4e0;
+  --font-sans: var(--font-noto-sans);
+  --font-display: var(--font-jua);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-night);
+  color: var(--color-cream);
+  font-family: var(--font-noto-sans), system-ui, sans-serif;
+  /* 한글이 단어 중간에서 끊기지 않게 합니다. */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/*
+ * 네온 깜빡임: 대부분 켜져 있다가 가끔 짧게 두세 번 꺼질 듯 흔들립니다.
+ * 요소마다 주기를 다르게 해서 한꺼번에 깜빡이지 않게 합니다.
+ */
+@keyframes neon-flicker {
+  0%, 18%, 20.5%, 22%, 61%, 63%, 100% {
+    opacity: 1;
+  }
+  19%, 21.5%, 62% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes neon-glow-flicker {
+  0%, 30%, 32.5%, 34%, 77%, 79%, 100% {
+    box-shadow:
+      0 0 8px rgba(255, 90, 122, 0.45),
+      0 0 28px rgba(255, 90, 122, 0.3);
+  }
+  31%, 33.5%, 78% {
+    box-shadow:
+      0 0 2px rgba(255, 90, 122, 0.15),
+      0 0 6px rgba(255, 90, 122, 0.08);
+  }
+}
+
+@keyframes neon-glow-strong-flicker {
+  0%, 44%, 46.5%, 48%, 100% {
+    box-shadow:
+      0 0 10px rgba(255, 90, 122, 0.7),
+      0 0 30px rgba(255, 90, 122, 0.45);
+  }
+  45%, 47.5% {
+    box-shadow: 0 0 4px rgba(255, 90, 122, 0.25);
+  }
+}
+
+/* 네온사인 글자 */
+.neon-pink {
+  color: #ffe3ea;
+  text-shadow:
+    0 0 4px #ff5a7a,
+    0 0 12px #ff5a7a,
+    0 0 28px rgba(255, 90, 122, 0.6);
+  animation: neon-flicker 4.3s linear infinite;
+}
+
+.neon-amber {
+  color: #fff4e0;
+  text-shadow:
+    0 0 4px #ffb347,
+    0 0 14px rgba(255, 179, 71, 0.6);
+  animation: neon-flicker 6.1s linear infinite 1.2s;
+}
+
+/* 빛은 그대로 두고 깜빡임만 끈 네온 글자 */
+.neon-steady {
+  animation: none;
+}
+
+/* 네온 빛이 번지는 카드 */
+.neon-glow {
+  animation: neon-glow-flicker 5.3s linear infinite;
+}
+
+/* 신청 버튼: 버튼 색은 그대로 두고 주변 빛만 흔들립니다. */
+.neon-glow-strong {
+  animation: neon-glow-strong-flicker 3.7s linear infinite;
+}
+
+/* 가로 롤링 후기 */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* 움직임 줄이기 설정을 켠 사용자에게는 깜빡임과 롤링을 멈춥니다. */
+@media (prefers-reduced-motion: reduce) {
+  .neon-pink,
+  .neon-amber,
+  .neon-glow,
+  .neon-glow-strong {
+    animation: none;
+  }
+  .neon-glow {
+    box-shadow: 0 0 24px rgba(255, 90, 122, 0.3);
+  }
+  .neon-glow-strong {
+    box-shadow: 0 0 24px rgba(255, 90, 122, 0.5);
+  }
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
